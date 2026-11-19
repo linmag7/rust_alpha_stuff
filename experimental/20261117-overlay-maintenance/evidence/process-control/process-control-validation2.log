@@ -1,0 +1,5 @@
+Exact process_control native replay PASS
+PASS: crate sets child-only RLIMIT_AS checked by native C; parent unchanged; timeout/reap works
+Native O0 PASS
+PASS: crate sets child-only RLIMIT_AS checked by native C; parent unchanged; timeout/reap works
+Native O2 PASS

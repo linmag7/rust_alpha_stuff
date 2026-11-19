@@ -1,0 +1,26 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -138,7 +138,7 @@
+ ts-parser-perl = "1.2.0"
+ 
+ 
+-[target.'cfg(not(any(windows, target_os = "illumos", target_os = "freebsd")))'.dependencies]
++[target.'cfg(not(any(windows, target_os = "illumos", target_os = "freebsd", target_arch = "alpha")))'.dependencies]
+ tikv-jemallocator = "0.7"
+ 
+ [dev-dependencies]
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -99,10 +99,10 @@
+ ///
+ /// For reference, Jemalloc uses 10-20% more time (although up to 33%
+ /// more instructions) when testing on sample files.
+-#[cfg(not(any(windows, target_os = "illumos", target_os = "freebsd")))]
++#[cfg(not(any(windows, target_os = "illumos", target_os = "freebsd", target_arch = "alpha")))]
+ use tikv_jemallocator::Jemalloc;
+ 
+-#[cfg(not(any(windows, target_os = "illumos", target_os = "freebsd")))]
++#[cfg(not(any(windows, target_os = "illumos", target_os = "freebsd", target_arch = "alpha")))]
+ #[global_allocator]
+ static GLOBAL: Jemalloc = Jemalloc;
+ 

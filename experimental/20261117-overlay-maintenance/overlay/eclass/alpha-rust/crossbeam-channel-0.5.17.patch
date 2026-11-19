@@ -1,0 +1,82 @@
+--- a/src/channel.rs
++++ b/src/channel.rs
+@@ -770,7 +770,7 @@
+             ReceiverFlavor::At(chan) => {
+                 let msg = chan.try_recv();
+                 unsafe {
+-                    mem::transmute_copy::<Result<Instant, TryRecvError>, Result<T, TryRecvError>>(
++                    transmute_timer_result::<Result<Instant, TryRecvError>, Result<T, TryRecvError>>(
+                         &msg,
+                     )
+                 }
+@@ -778,7 +778,7 @@
+             ReceiverFlavor::Tick(chan) => {
+                 let msg = chan.try_recv();
+                 unsafe {
+-                    mem::transmute_copy::<Result<Instant, TryRecvError>, Result<T, TryRecvError>>(
++                    transmute_timer_result::<Result<Instant, TryRecvError>, Result<T, TryRecvError>>(
+                         &msg,
+                     )
+                 }
+@@ -823,7 +823,7 @@
+             ReceiverFlavor::At(chan) => {
+                 let msg = chan.recv(None);
+                 unsafe {
+-                    mem::transmute_copy::<
++                    transmute_timer_result::<
+                         Result<Instant, RecvTimeoutError>,
+                         Result<T, RecvTimeoutError>,
+                     >(&msg)
+@@ -832,7 +832,7 @@
+             ReceiverFlavor::Tick(chan) => {
+                 let msg = chan.recv(None);
+                 unsafe {
+-                    mem::transmute_copy::<
++                    transmute_timer_result::<
+                         Result<Instant, RecvTimeoutError>,
+                         Result<T, RecvTimeoutError>,
+                     >(&msg)
+@@ -937,7 +937,7 @@
+             ReceiverFlavor::At(chan) => {
+                 let msg = chan.recv(Some(deadline));
+                 unsafe {
+-                    mem::transmute_copy::<
++                    transmute_timer_result::<
+                         Result<Instant, RecvTimeoutError>,
+                         Result<T, RecvTimeoutError>,
+                     >(&msg)
+@@ -946,7 +946,7 @@
+             ReceiverFlavor::Tick(chan) => {
+                 let msg = chan.recv(Some(deadline));
+                 unsafe {
+-                    mem::transmute_copy::<
++                    transmute_timer_result::<
+                         Result<Instant, RecvTimeoutError>,
+                         Result<T, RecvTimeoutError>,
+                     >(&msg)
+@@ -1524,11 +1524,23 @@
+         ReceiverFlavor::List(chan) => chan.read(token),
+         ReceiverFlavor::Zero(chan) => chan.read(token),
+         ReceiverFlavor::At(chan) => {
+-            mem::transmute_copy::<Result<Instant, ()>, Result<T, ()>>(&chan.read(token))
++            transmute_timer_result::<Result<Instant, ()>, Result<T, ()>>(&chan.read(token))
+         }
+         ReceiverFlavor::Tick(chan) => {
+-            mem::transmute_copy::<Result<Instant, ()>, Result<T, ()>>(&chan.read(token))
++            transmute_timer_result::<Result<Instant, ()>, Result<T, ()>>(&chan.read(token))
+         }
+         ReceiverFlavor::Never(chan) => chan.read(token),
+     }
+ }
++
++// Timer variants are constructed only for Receiver<Instant>. Make the matching
++// result layout explicit even in other monomorphizations of receiver methods.
++#[inline]
++unsafe fn transmute_timer_result<Src, Dst>(src: &Src) -> Dst {
++    if mem::size_of::<Src>() == mem::size_of::<Dst>() {
++        // SAFETY: callers maintain the timer variant's Instant message invariant.
++        unsafe { mem::transmute_copy(src) }
++    } else {
++        panic!("timer channel result layout mismatch")
++    }
++}

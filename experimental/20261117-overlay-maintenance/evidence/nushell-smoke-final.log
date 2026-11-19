@@ -1,0 +1,18 @@
+0.116.0
+PASS structured pipeline
+PASS Unicode
+PASS streamed JSON
+PASS child exit status
+PASS environment propagation
+PASS filesystem traversal/copy
+PASS JSON file output
+PASS SQLite
+PASS process listing
+PASS memory statistics
+PASS filesystem block totals
+PASS local HTTP
+PASS untrusted TLS certificate rejected
+PASS verified public HTTPS
+LIMIT: custom local CA via SSL_CERT_FILE unsupported by selected upstream TLS configuration
+PASS invalid command status
+Nushell runtime smoke: PASS (not full suite)

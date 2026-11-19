@@ -1,0 +1,1 @@
+PASS: correct version/path/hash; stale guard rejected; fs-only nix scope; inactive/dev/unaffected paths unchanged

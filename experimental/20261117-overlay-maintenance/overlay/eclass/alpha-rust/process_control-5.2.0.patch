@@ -1,0 +1,11 @@
+--- a/src/unix/mod.rs
++++ b/src/unix/mod.rs
+@@ -170,7 +170,7 @@
+ 
+     #[attr_alias(memory_limit)]
+     pub(super) fn set_memory_limit(&mut self, limit: usize) -> io::Result<()> {
+-        self.set_limit(RLIMIT_AS, limit)
++        self.set_limit(RLIMIT_AS as LimitResource, limit)
+     }
+ 
+     pub(super) fn wait(

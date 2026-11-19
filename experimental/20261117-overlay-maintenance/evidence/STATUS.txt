@@ -1,0 +1,14 @@
+2026-11-17: Jujutsu 0.46.0-r1 native SDKr4 build/install exit0; runtime smoke PASS.
+Git enabled, Watchman disabled. -j3; one new package, no upgrades.
+Checks: disposable Git-backed repository, Unicode path/content, status/diff,
+describe/new/history, undo metadata operation, file preservation, clean child.
+No remote Git or user repositories touched. Not a full upstream test suite.
+No GCC overread diagnostic observed. Cargo unused patch, Rust lint, and
+panic-abort proc-macro warnings retained in logs/jj-build.log.
+Packaging QA: docs/config-schema.json symlink pointed to uninstalled cli/src.
+Recipe now replaces it with the identical source JSON before documentation
+installation; shell syntax and schema content/JSON checks PASS. Mirrored and
+prepared for future installs; installed documentation has NOT been remerged.
+Crossbeam0.5.17 and nix0.29 adaptations passed this application build/smoke,
+but remain candidate-specific, not new global shared-preflight requirements.
+SDKr4, fallback and frozen bundles unchanged; no commit or publication.

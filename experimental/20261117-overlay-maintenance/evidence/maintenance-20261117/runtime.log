@@ -1,0 +1,92 @@
+$ jj --version 
+ jj 0.46.0
+ 
+jj 0.46.0
+
+$ jj git init /root/rust-alpha-maintenance-20261117/runtime-0hmnwm57/repo 
+  Initialized repo in "repo"
+
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" status 
+ Working copy changes:
+A hello-λ.txt
+Working copy  (@) : zvpyzvul 518a73e2 (no description set)
+Parent commit (@-): zzzzzzzz 00000000 (empty) (no description set)
+ 
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" diff --git 
+ diff --git a/hello-λ.txt b/hello-λ.txt
+new file mode 100644
+index 0000000000..b0a016b722
+--- /dev/null
++++ b/hello-λ.txt
+@@ -0,0 +1,1 @@
++Alpha λ
+ 
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" describe -m Alpha Unicode initial 
+  Working copy  (@) now at: zvpyzvul e8cd7530 Alpha Unicode initial
+Parent commit (@-)      : zzzzzzzz 00000000 (empty) (no description set)
+
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" new -m Second change 
+  Working copy  (@) now at: uztyrvru ea4ffe0b (empty) Second change
+Parent commit (@-)      : zvpyzvul e8cd7530 Alpha Unicode initial
+
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" diff --git 
+ diff --git a/hello-λ.txt b/hello-λ.txt
+index b0a016b722..cf4627a2cd 100644
+--- a/hello-λ.txt
++++ b/hello-λ.txt
+@@ -1,1 +1,2 @@
+ Alpha λ
++second line
+ 
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" log --no-graph 
+ uztyrvru alpha-fixture@example.invalid 2026-11-18 01:09:30 c3d380e6
+Second change
+zvpyzvul alpha-fixture@example.invalid 2026-11-18 01:09:29 e8cd7530
+Alpha Unicode initial
+zzzzzzzz root() 00000000
+ 
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" describe -m temporary description 
+  Working copy  (@) now at: uztyrvru e5d30b83 temporary description
+Parent commit (@-)      : zvpyzvul e8cd7530 Alpha Unicode initial
+
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" undo 
+  Undid operation: d91ef65dcdd9 (2026-11-18 01:09:31) describe commit c3d380e64138b3c461d5335e42bc51c4e4399dde
+Restored to operation: 450f2ba08260 (2026-11-18 01:09:30) snapshot working copy
+Working copy  (@) now at: uztyrvru c3d380e6 Second change
+Parent commit (@-)      : zvpyzvul e8cd7530 Alpha Unicode initial
+
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" log -r @ --no-graph 
+ uztyrvru alpha-fixture@example.invalid 2026-11-18 01:09:30 c3d380e6
+Second change
+ 
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" log -r @ --no-graph 
+ uztyrvru alpha-fixture@example.invalid 2026-11-18 01:09:30 c3d380e6
+Second change
+ 
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" op log --limit 5 
+ @  3c21c094305f root@ansgar default@ 1 second ago, lasted 45 milliseconds
+│  undo: restore to operation 450f2ba08260c0f5fa63306f17d0a71c4b456ad5de343cf83714585191103dc3b341904298a62b32451bb781a4518fb2dfe6bbafcc796905ffe312db2e0951a2
+│  args: jj --config 'user.name="Alpha fixture"' --config 'user.email="alpha-fixture@example.invalid"' undo
+○  d91ef65dcdd9 root@ansgar default@ 1 second ago, lasted 115 milliseconds
+│  describe commit c3d380e64138b3c461d5335e42bc51c4e4399dde
+│  args: jj --config 'user.name="Alpha fixture"' --config 'user.email="alpha-fixture@example.invalid"' describe -m 'temporary description'
+○  450f2ba08260 root@ansgar default@ 2 seconds ago, lasted 97 milliseconds
+│  snapshot working copy
+│  args: jj --config 'user.name="Alpha fixture"' --config 'user.email="alpha-fixture@example.invalid"' diff --git
+○  c5a111261cfe root@ansgar default@ 3 seconds ago, lasted 116 milliseconds
+│  new empty commit
+│  args: jj --config 'user.name="Alpha fixture"' --config 'user.email="alpha-fixture@example.invalid"' new -m 'Second change'
+○  cbb763ce8273 root@ansgar default@ 3 seconds ago, lasted 120 milliseconds
+│  describe commit 518a73e207d646cb7206582529d69aab6b3fb611
+│  args: jj --config 'user.name="Alpha fixture"' --config 'user.email="alpha-fixture@example.invalid"' describe -m 'Alpha Unicode initial'
+ 
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" new -m Clean child 
+  Working copy  (@) now at: npsozwlk 2e1071d1 (empty) Clean child
+Parent commit (@-)      : uztyrvru c3d380e6 Second change
+
+$ jj --config user.name="Alpha fixture" --config user.email="alpha-fixture@example.invalid" status 
+ The working copy has no changes.
+Working copy  (@) : npsozwlk 2e1071d1 (empty) Clean child
+Parent commit (@-): uztyrvru c3d380e6 Second change
+ 
+{"result": "PASS", "fixture": "/root/rust-alpha-maintenance-20261117/runtime-0hmnwm57", "checks": ["Git-backed init", "Unicode filename/content", "status", "diff", "describe/new", "history", "undo metadata operation", "file preservation", "clean child"], "limits": "Smoke only; no remote Git, Watchman, full test suite or shell integration"}

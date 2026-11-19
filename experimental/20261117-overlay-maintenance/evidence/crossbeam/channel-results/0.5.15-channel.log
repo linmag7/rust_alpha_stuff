@@ -1,0 +1,22 @@
+warning: use of deprecated module `core::isize`: all constants in this module replaced by associated constants on the type
+ --> /root/rust-alpha-crossbeam-20261116-retry1/input/crossbeam-channel-0.5.15/src/counter.rs:4:10
+  |
+4 | use std::isize;
+  |          ^^^^^
+  |
+  = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated constant `core::isize::MAX`: replaced by the `MAX` associated constant on this type
+  --> /root/rust-alpha-crossbeam-20261116-retry1/input/crossbeam-channel-0.5.15/src/counter.rs:55:27
+   |
+55 |         if count > isize::MAX as usize {
+   |                           ^^^
+
+warning: use of deprecated constant `core::isize::MAX`: replaced by the `MAX` associated constant on this type
+   --> /root/rust-alpha-crossbeam-20261116-retry1/input/crossbeam-channel-0.5.15/src/counter.rs:110:27
+    |
+110 |         if count > isize::MAX as usize {
+    |                           ^^^
+
+warning: 3 warnings emitted
+

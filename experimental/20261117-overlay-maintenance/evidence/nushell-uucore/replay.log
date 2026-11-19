@@ -1,0 +1,2 @@
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":["walkdir"]}
+{"$message_type":"artifact","artifact":"/root/rust-alpha-packages-r4-20261114/uucore-validation/libuucore-87ec61cc79a5569b.rmeta","emit":"metadata"}

@@ -1,0 +1,6 @@
+O0 C reference and Rust/C bidirectional ABI PASS
+O2 C reference and Rust/C bidirectional ABI PASS
+O3 C reference and Rust/C bidirectional ABI PASS
+statfs O0 PASS
+statfs O2 PASS
+statfs O3 PASS

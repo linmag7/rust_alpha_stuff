@@ -1,0 +1,1 @@
+PASS Rust/C: 12 layouts, 48 aggregate cases in both directions, mixed register/stack arguments

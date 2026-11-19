@@ -1,0 +1,74 @@
+patching file src/backend/libc/thread/alpha_uapi.rs
+patching file src/backend/libc/thread/futex.rs
+patching file src/backend/libc/thread/mod.rs
+patching file src/backend/libc/thread/syscalls.rs
+patching file src/signal.rs
+patching file src/thread/libcap.rs
+patching file src/thread/prctl.rs
+patching file src/thread/setns.rs
+patching file src/lib/features/fs.rs
+warning: patch `rustix v1.1.4 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/rustix)` was not used in the crate graph
+  |
+  = help: perhaps you meant one of the following:
+          	/root/rust-alpha-packages-r4-20261114/maintenance-regressions-20261116/results/alpha-rustix-1.1.5
+warning: patch `nix v0.30.1 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/nix-0.30.1)` was not used in the crate graph
+warning: patch `nix v0.31.3 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/nix-0.31.3)` was not used in the crate graph
+warning: patch `openssl-src v300.6.1+3.6.3 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/openssl-src)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+     Locking 7 packages to highest compatible versions
+warning: patch `rustix v1.1.4 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/rustix)` was not used in the crate graph
+  |
+  = help: perhaps you meant one of the following:
+          	/root/rust-alpha-packages-r4-20261114/maintenance-regressions-20261116/results/alpha-rustix-1.1.5
+warning: patch `nix v0.30.1 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/nix-0.30.1)` was not used in the crate graph
+warning: patch `nix v0.31.3 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/nix-0.31.3)` was not used in the crate graph
+warning: patch `openssl-src v300.6.1+3.6.3 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/openssl-src)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+Known Alpha dependency preflight: PASS (not a full ABI validation)
+warning: patch `rustix v1.1.4 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/rustix)` was not used in the crate graph
+  |
+  = help: perhaps you meant one of the following:
+          	/root/rust-alpha-packages-r4-20261114/maintenance-regressions-20261116/results/alpha-rustix-1.1.5
+warning: patch `nix v0.30.1 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/nix-0.30.1)` was not used in the crate graph
+warning: patch `nix v0.31.3 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/nix-0.31.3)` was not used in the crate graph
+warning: patch `openssl-src v300.6.1+3.6.3 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/openssl-src)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling libc v0.2.191 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/libc)
+   Compiling rustix v1.1.5 (/root/rust-alpha-packages-r4-20261114/maintenance-regressions-20261116/results/alpha-rustix-1.1.5)
+   Compiling bitflags v2.13.1
+   Compiling errno v0.3.14
+   Compiling alpha-compat-regressions v0.0.0 (/root/rust-alpha-packages-r4-20261114/maintenance-regressions-20261116/results)
+    Finished `dev` profile [unoptimized] target(s) in 4m 18s
+PASS: tid/child, capability ABI, prctl name, futex errors/wake/waitv, nanosleep, invalid namespace
+PASS: actual uucore method; native stat hard-link counts 1/2/3 and unsigned 32-bit boundaries
+PASS native O0: threading, UAPI layout/constants, actual uucore link counts
+warning: patch `rustix v1.1.4 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/rustix)` was not used in the crate graph
+  |
+  = help: perhaps you meant one of the following:
+          	/root/rust-alpha-packages-r4-20261114/maintenance-regressions-20261116/results/alpha-rustix-1.1.5
+warning: patch `nix v0.30.1 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/nix-0.30.1)` was not used in the crate graph
+warning: patch `nix v0.31.3 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/nix-0.31.3)` was not used in the crate graph
+warning: patch `openssl-src v300.6.1+3.6.3 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/openssl-src)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling libc v0.2.191 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/libc)
+   Compiling bitflags v2.13.1
+   Compiling rustix v1.1.5 (/root/rust-alpha-packages-r4-20261114/maintenance-regressions-20261116/results/alpha-rustix-1.1.5)
+   Compiling errno v0.3.14
+   Compiling alpha-compat-regressions v0.0.0 (/root/rust-alpha-packages-r4-20261114/maintenance-regressions-20261116/results)
+    Finished `dev` profile [optimized] target(s) in 5m 16s
+PASS: tid/child, capability ABI, prctl name, futex errors/wake/waitv, nanosleep, invalid namespace
+PASS: actual uucore method; native stat hard-link counts 1/2/3 and unsigned 32-bit boundaries
+PASS native O2: threading, UAPI layout/constants, actual uucore link counts
+Alpha compatibility regressions: PASS

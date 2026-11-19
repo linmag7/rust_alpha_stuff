@@ -1,0 +1,6 @@
+O0 check-uapi PASS 62 constants, clockid and both capability layouts match native C
+O0 check-thread-runtime PASS PASS: tid/child, capability ABI, prctl name, futex errors/wake/waitv, nanosleep, invalid namespace
+
+O2 check-uapi PASS 62 constants, clockid and both capability layouts match native C
+O2 check-thread-runtime PASS PASS: tid/child, capability ABI, prctl name, futex errors/wake/waitv, nanosleep, invalid namespace
+

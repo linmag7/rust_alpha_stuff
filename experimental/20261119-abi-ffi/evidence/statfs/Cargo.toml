@@ -1,0 +1,13 @@
+[package]
+name = "alpha-statfs-ffi-check"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+libc = { path = "/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/libc" }
+[profile.dev]
+panic = "abort"
+incremental = false
+[profile.release]
+panic = "abort"
+incremental = false
+lto = false

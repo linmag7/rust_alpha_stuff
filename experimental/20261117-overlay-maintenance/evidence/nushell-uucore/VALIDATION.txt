@@ -1,0 +1,8 @@
+
+Uucore validation COMPLETE exit0: baseline failure reproduced, fixed O0/O2
+native probes PASS, full original feature-set metadata replay PASS. Launched
+build-retry2.sh with -j3 and unique nushell-retry2-started/shared lock. Watch
+nushell-retry2-plan.log, nushell-retry2-build.log, nushell-retry2-driver.log,
+nushell-retry2-exit-status. finish-retry2-smoke.sh watcher queued uniquely;
+inspect nushell-retry2-smoke-exit-status/runtime-smoke.log. Never duplicate.
+Retry1 markers/logs preserved. Installed SDKr4 and saved r3 unchanged.

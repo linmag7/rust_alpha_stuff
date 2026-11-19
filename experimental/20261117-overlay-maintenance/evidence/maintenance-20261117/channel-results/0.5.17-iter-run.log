@@ -1,0 +1,10 @@
+
+running 5 tests
+test recv_into_iter_borrowed ... ok
+test recv_into_iter_owned ... ok
+test nested_recv_iter ... ok
+test recv_iter_break ... ok
+test recv_try_iter ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+

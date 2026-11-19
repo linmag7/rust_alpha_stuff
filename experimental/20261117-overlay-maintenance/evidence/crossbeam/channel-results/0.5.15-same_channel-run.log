@@ -1,0 +1,12 @@
+
+running 7 tests
+test different_flavors_same_channel ... ok
+test after_same_channel ... ok
+test array_same_channel ... ok
+test never_same_channel ... ok
+test tick_same_channel ... ok
+test list_same_channel ... ok
+test zero_same_channel ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+

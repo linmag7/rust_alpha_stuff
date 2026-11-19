@@ -1,0 +1,14 @@
+
+2026-11-15 threading fix validation: exact native Rustix replay exit0. Native
+O0/O2 C/Rust comparisons PASS all62 constants, clockid and capability sizes,
+alignments/offsets. Runtime PASS TID/child, capability getters/same-value setter,
+prctl name/restore, futex EAGAIN/timeout/wake/empty-waitv, nanosleep and invalid
+namespace-fd handling. No namespace mutation or persistent system settings.
+These are focused native regressions, not a full Rustix suite.
+
+Evidence scripts retain project/ES40 workspace paths. Run from the documented
+project root; adapt paths for another machine. Preparation reads the frozen r4
+signal patch, so repeated regeneration does not stack patches.
+
+Patch/preflight regeneration repeated: byte-identical PASS. Nushell retry plan
+exactly one new package/no upgrades; application build/runtime still pending.

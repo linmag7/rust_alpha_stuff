@@ -1,0 +1,12 @@
+--- a/src/lib/features/fs.rs
++++ b/src/lib/features/fs.rs
+@@ -144,7 +144,8 @@
+             not(target_arch = "sparc64"),
+             target_pointer_width = "64"
+         ))]
+-        return self.0.st_nlink;
++        #[allow(clippy::useless_conversion)]
++        return self.0.st_nlink.into();
+         #[cfg(target_os = "wasi")]
+         return self.0.st_nlink;
+         #[cfg(all(

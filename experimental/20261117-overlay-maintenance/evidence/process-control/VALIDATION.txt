@@ -1,0 +1,11 @@
+
+Process_control5.2.0 adaptation validated: exact full native crate replay PASS,
+O0/O2 child-only256MiB RLIMIT_AS verified by native C, parent limits unchanged,
+timeout termination/reap PASS. Corrected replay uses crate cwd for attr_alias;
+initial standalone harness failure retained separately. Shared preflight and
+private recipe updated; source/mirror experimental/20261116-post-maintenance.
+Launched guarded build-starship-retry1.sh (-j3), unique starship-retry1-started,
+sharedlock. Check starship-retry1-plan.log/build.log/driver.log/ex-status.
+Watcher finish-starship-retry1-smoke.sh queued; full Starship app remains pending.
+Installed SDKr4/r3 fallback unchanged. Frozen20261116 maintenance checksum OK;
+new process_control patch is NOT in that frozen archive. No commits/pushes.

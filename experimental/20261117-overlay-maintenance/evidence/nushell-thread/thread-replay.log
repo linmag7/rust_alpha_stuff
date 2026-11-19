@@ -1,0 +1,4 @@
+{"$message_type":"artifact","artifact":"/root/rust-alpha-packages-r4-20261114/thread-replay/rustix-3d07ad0afbd00df2.d","emit":"dep-info"}
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":[]}
+{"$message_type":"artifact","artifact":"/root/rust-alpha-packages-r4-20261114/thread-replay/librustix-3d07ad0afbd00df2.rmeta","emit":"metadata"}
+{"$message_type":"artifact","artifact":"/root/rust-alpha-packages-r4-20261114/thread-replay/librustix-3d07ad0afbd00df2.rlib","emit":"link"}

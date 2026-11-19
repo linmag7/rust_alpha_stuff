@@ -1,0 +1,28 @@
+warning: patch `nix v0.30.1 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/nix-0.30.1)` was not used in the crate graph
+warning: patch `nix v0.31.3 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/nix-0.31.3)` was not used in the crate graph
+warning: patch `openssl-src v300.6.1+3.6.3 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/openssl-src)` was not used in the crate graph
+warning: patch `rustix v1.1.5 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/rustix-compiler)` was not used in the crate graph
+warning: patch `rustix v1.1.4 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/rustix)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+     Locking 1 package to highest compatible version
+   Compiling libc v0.2.191 (/opt/rust-alpha-experimental/share/rust-alpha-experimental/support/libc)
+   Compiling alpha-statfs-ffi-check v0.1.0 (/root/rust-alpha-abi-ffi-20261119/statfs)
+error: failed to run custom build command for `alpha-statfs-ffi-check v0.1.0 (/root/rust-alpha-abi-ffi-20261119/statfs)`
+
+Caused by:
+  process didn't exit successfully: `/root/rust-alpha-abi-ffi-20261119/statfs-results/target/release/build/alpha-statfs-ffi-check/0322d095dd115849/out/build_script_build` (signal: 6, SIGABRT: process abort signal)
+  --- stderr
+  probe.c:3:10: fatal error: stddef.h: No such file or directory
+      3 | #include <stddef.h>
+        |          ^~~~~~~~~~
+  compilation terminated.
+
+  thread 'main' (1652) panicked at build.rs:3:1:
+  assertion failed: Command::new("/usr/bin/gcc").args(["-std=c11", "-O2", "-Wall", "-Wextra",
+                              "-c", "probe.c",
+                              "-o"]).arg(o.join("probe.o")).status().unwrap().success()
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...

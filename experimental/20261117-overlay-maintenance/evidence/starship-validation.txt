@@ -1,0 +1,11 @@
+
+2026-11-16: Starship 1.27.0-r1 retry1 built and installed, exit0. Corrected
+smoke harness to set PWD to its subprocess cwd (disposable Alpha-λ fixture).
+Original failed prompt assertion/log retained; no application change required.
+Guarded rerun starship-smoke-fixed-exit-status0: Git branch/clean/modified/
+untracked/staged status, Unicode directory/status/custom-command prompt,
+completion generation and custom-command timeout PASS. Not a full test suite.
+Compile emitted 24-from-16 memcpy overread warning, same unresolved pattern as
+Cargo/gix; successful smoke does not establish that warning is harmless.
+SDKr4, r3 fallback and frozen maintenance archive unchanged. No new build launched.
+Evidence: work/starship-rust-es40/reference/starship-smoke-fixed.log.

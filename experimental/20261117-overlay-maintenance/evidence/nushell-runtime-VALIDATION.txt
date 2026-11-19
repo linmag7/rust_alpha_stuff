@@ -1,0 +1,12 @@
+
+Nushell0.116.0-r1 COMPLETE: retry2 build/install exit0, installed runtime smoke
+PASS exit0 (nushell-smoke-final.log). Tests: structured/Unicode/streamed JSON,
+child status/env, files/copy/JSON output, SQLite, process/memory/disk stats,
+local HTTP, untrusted certificate rejection, verified public HTTPS example.com,
+invalid command status. Initial smoke failed due Python http module shadowing;
+second attempt exposed incorrect SSL_CERT_FILE test expectation. Source confirms
+Nushell native-tls uses ureq default WebPki roots, not platform/custom env roots.
+Corrected harness preserves certificate verification and explicitly records
+custom local CA via SSL_CERT_FILE unsupported in this selected configuration.
+No compiler changes for smoke fixes; no full-suite claim. No builds queued.
+SDKr4/r3 fallback/frozen releases unchanged; no pushes/commits/repack.

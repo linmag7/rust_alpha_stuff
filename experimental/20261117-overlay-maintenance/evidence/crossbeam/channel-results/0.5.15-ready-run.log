@@ -1,0 +1,29 @@
+
+running 24 tests
+test cloning1 ... ok
+test channel_through_channel ... ok
+test default ... ok
+test both_ready ... ok
+test default_when_disconnected ... ok
+test cloning2 ... ok
+test duplicate_operations ... ok
+test default_only ... ok
+test fairness1 ... ok
+test nesting ... ok
+test preflight1 ... ok
+test preflight2 ... ok
+test preflight3 ... ok
+test send_recv_same_channel ... ok
+test smoke1 ... ok
+test smoke2 ... ok
+test disconnected ... ok
+test stress_mixed ... ok
+test stress_recv ... ok
+test fairness2 ... ok
+test stress_send ... ok
+test unblocks ... ok
+test timeout ... ok
+test stress_timeout_two_threads ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.43s
+

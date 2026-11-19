@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "fixture": "/root/rust-alpha-maintenance-20261117/runtime-0hmnwm57",
+  "checks": [
+    "Git-backed init",
+    "Unicode filename/content",
+    "status",
+    "diff",
+    "describe/new",
+    "history",
+    "undo metadata operation",
+    "file preservation",
+    "clean child"
+  ],
+  "limits": "Smoke only; no remote Git, Watchman, full test suite or shell integration"
+}

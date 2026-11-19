@@ -1,0 +1,19 @@
+
+running 14 tests
+test capacity ... ok
+test fire ... ok
+test intervals ... ok
+test len_empty_full ... ok
+test fairness ... ok
+test recv ... ok
+test recv_race ... ok
+test recv_timeout ... ok
+test fairness_duplicates ... ok
+test ready ... ok
+test stress_default ... ok
+test recv_two ... ok
+test try_recv ... ok
+test select ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.93s
+

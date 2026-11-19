@@ -1,0 +1,12 @@
+
+running 7 tests
+test capacity ... ok
+test len_empty_full ... ok
+test optional ... ok
+test smoke ... ok
+test try_recv ... ok
+test recv_timeout ... ok
+test tick_n ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.55s
+

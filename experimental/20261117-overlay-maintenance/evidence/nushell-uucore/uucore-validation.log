@@ -1,0 +1,5 @@
+patching file src/lib/features/fs.rs
+Baseline E0308 reproduced
+PASS: actual uucore method; native stat hard-link counts 1/2/3 and unsigned 32-bit boundaries
+PASS: actual uucore method; native stat hard-link counts 1/2/3 and unsigned 32-bit boundaries
+Full uucore failing feature set metadata replay PASS

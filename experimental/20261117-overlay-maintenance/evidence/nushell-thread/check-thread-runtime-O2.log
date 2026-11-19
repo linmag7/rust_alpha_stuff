@@ -1,0 +1,1 @@
+PASS: tid/child, capability ABI, prctl name, futex errors/wake/waitv, nanosleep, invalid namespace

@@ -1,0 +1,14 @@
+error[E0308]: mismatched types
+  --> /root/rust-alpha-packages-r4-20261114/probe-baseline.rs:23:16
+   |
+ 4 |     pub fn number_of_links(&self) -> u64 {
+   |                                      --- expected `u64` because of return type
+...
+23 |         return self.0.st_nlink;
+   |                ^^^^^^^^^^^^^^^ expected `u64`, found `u32`
+   |
+help: you can convert a `u32` to a `u64`
+   |
+23 |         return self.0.st_nlink.into();
+   |                               +++++++
+

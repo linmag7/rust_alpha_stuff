@@ -1,0 +1,13 @@
+starship 1.27.0
+branch:
+commit_hash:
+build_time:2026-11-16 20:44:41 +00:00
+build_env:rustc 1.102.0-dev,
+PASS Git branch (gix)
+PASS clean Git status
+PASS modified and untracked Git status
+PASS staged Git status
+PASS Unicode directory, exit status and custom command prompt
+PASS completion generation (not activated)
+PASS custom-command timeout
+Starship runtime smoke: PASS (not full suite)
