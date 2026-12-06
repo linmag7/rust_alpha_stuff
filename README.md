@@ -7,6 +7,8 @@ ES40 running Gentoo. This is a personal proof of concept, not supported Rust or
 Gentoo Alpha support and not an upstream submission. It contains LLM-generated
 implementation and supporting material.
 
+For the EV56 baseline and x86_64-to-Alpha application builds, see the [Alpha target documentation](docs/alpha-unknown-linux-gnu.md).
+
 ## Current results
 
 - Rust 1.102.0-dev, Cargo 1.101.0, GCC 17 development and upstream binutils
