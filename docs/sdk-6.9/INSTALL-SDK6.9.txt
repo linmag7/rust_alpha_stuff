@@ -1,0 +1,106 @@
+Experimental Rust SDK 6.9 for Alpha GNU/Linux
+19 December 2026
+
+Download the archive for the machine that runs the compiler and its matching
+.sha256 file from the same release. Use an empty working directory.
+
+https://github.com/linmag7/rust_alpha_stuff/releases/tag/alpha-sdk-20261219-r6.9
+
+Both kits build for alpha-unknown-linux-gnu with an EV56 (21164A, BWX)
+minimum. Leave the default CPU for an AlphaPC 164SX. Use a recent glibc
+userland and Linux 7.3 or later with Alpha floating-point software
+completion enabled. Older kernels may work with both Alpha floating-point
+fixes backported. Compile C code that shares Rust's floating-point
+expectations with -mieee.
+
+Native build on Alpha
+---------------------
+
+Install the GNU development tools and headers, including the C toolchain
+and glibc development files. The archive includes /opt/rust-alpha-ev56-r6.9.
+Extract it at the filesystem root. Do not unpack over an existing directory.
+The commands use sudo only for extraction. If already running as root,
+omit sudo. The PATH change applies to the current shell.
+
+    (
+      set -eu
+      file=alpha-native-sdk-ev56-20261219-r6.9.tar.xz
+      sha256sum -c "$file.sha256"
+      prefix=/opt/rust-alpha-ev56-r6.9
+      test ! -e "$prefix" && test ! -L "$prefix" || {
+        echo "Existing installation at $prefix. Stop here." >&2
+        exit 1
+      }
+      sudo tar --no-same-owner -xJf "$file" -C /
+      cd "$prefix"
+      sha256sum --quiet -c MANIFEST.sha256
+    )
+
+After the checks succeed, run the following as your normal user.
+
+    export PATH="/opt/rust-alpha-ev56-r6.9/bin:$PATH"
+    rustc -vV
+    cargo -V
+    rustdoc -V
+    cargo new --offline --vcs none --edition 2021 hello-alpha
+    cd hello-alpha
+    cargo run --release --offline
+
+Expect Hello, world! Start with a clean Cargo target directory for this
+release. Use cargo alpha build for crates that need the bundled Alpha
+compatibility sources. Older SDKs in other prefixes can stay installed.
+An existing 6.9 RC1 prefix already has the same compiler and libraries.
+Keep it intact or move it aside before installing the updated documentation.
+
+Cross build on x86_64 Linux
+---------------------------
+
+Use a glibc host with GCC, a system linker, the C and C++ runtimes, GMP,
+MPFR, MPC, zlib, zstd, tar, xz and sha256sum. The kit includes a GNU Alpha
+sysroot based on glibc 2.41. The example uses no external crates.
+
+    (
+      set -eu
+      file=alpha-cross-ev56-x86_64-20261219-r6.9.tar.xz
+      sha256sum -c "$file.sha256"
+      kit="$PWD/alpha-cross-ev56-x86_64-r6.9"
+      test ! -e "$kit" && test ! -L "$kit" || exit 1
+      tar -xJf "$file"
+      (cd "$kit" && sha256sum --quiet -c MANIFEST.sha256)
+      test ! -e hello-alpha
+      cp -R "$kit/example" hello-alpha
+      cd hello-alpha
+      "$kit/bin/alpha-build" --release --offline
+      file target/alpha-unknown-linux-gnu/release/hello-alpha
+    )
+
+Copy hello-alpha/target/alpha-unknown-linux-gnu/release/hello-alpha to
+an Alpha with a compatible dynamic loader, glibc and libgcc_s.so.1. Run
+./hello-alpha on the Alpha. Expect "Hello from Rust on alpha!".
+To run under QEMU user mode instead, from the extraction directory use
+
+    qemu-alpha-static -cpu ev56 -L "$PWD/alpha-cross-ev56-x86_64-r6.9/sysroot" \
+      hello-alpha/target/alpha-unknown-linux-gnu/release/hello-alpha
+
+For a single Rust file, use bin/alpha-rustc from the cross kit. The target
+is built into rustc. No external target JSON or Cargo plugin is required.
+
+Settings and limitations
+------------------------
+
+Use the supplied launchers to select the matching GCC backend and
+-msafe-partial. Applications default to panic=abort. Native host units,
+including proc macros, have matching unwind libraries. The native rustc
+launcher uses a 68 MiB worker stack unless RUST_MIN_STACK is set.
+
+Leave application LTO and incremental compilation off by default. For
+focused fat LTO tests use the bundled tools. When linking Rust archives
+with the system GCC 15, pass -fno-lto to select native objects. GCC 15
+cannot read GCC 17 LTO bytecode. Alpha variadic definitions still need
+the experimental architecture feature gate. Some crates require patches
+or libc-backed implementations.
+
+The ES40 comparison found no changed outcomes across 25,928 records.
+The full UI run had 21,894 passes, 32 failures and 1,377 ignored cases.
+See ES40-RESULTS.md in the cross kit or share/doc/alpha-rust-sdk6 in
+the native kit. This downstream experimental build includes std.

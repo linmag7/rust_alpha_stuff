@@ -1,15 +1,42 @@
 # Experimental Rust on Linux/Alpha
 
-This snapshot builds Rust with `rustc_codegen_gcc` and GCC/libgccjit, both as an
-x86_64-hosted cross-toolchain and as a native Alpha toolchain. The native compiler,
-Cargo, standard library, GCC and binutils have been installed on an AlphaServer
-ES40 running Gentoo. This is a personal proof of concept, not supported Rust or
-Gentoo Alpha support and not an upstream submission. It contains LLM-generated
-implementation and supporting material.
+[**SDK 6.9 downloads**](https://github.com/linmag7/rust_alpha_stuff/releases/tag/alpha-sdk-20261219-r6.9) · [Installation](docs/sdk-6.9/INSTALL-SDK6.9.txt) · [ES40 results](docs/sdk-6.9/ES40-RESULTS.md)
 
-For the EV56 baseline and x86_64-to-Alpha application builds, see the [Alpha target documentation](docs/alpha-unknown-linux-gnu.md).
+Build Rust applications for `alpha-unknown-linux-gnu` on an Alpha or an
+x86_64 Linux workstation. Both kits target EV56 (21164A with BWX) or newer
+and include the downstream Rust standard library, Cargo and GCC/libgccjit.
 
-## Current results
+| Where you build | Download | Verify |
+| --- | --- | --- |
+| Alpha GNU/Linux | [Native SDK](https://github.com/linmag7/rust_alpha_stuff/releases/download/alpha-sdk-20261219-r6.9/alpha-native-sdk-ev56-20261219-r6.9.tar.xz) | [SHA-256](https://github.com/linmag7/rust_alpha_stuff/releases/download/alpha-sdk-20261219-r6.9/alpha-native-sdk-ev56-20261219-r6.9.tar.xz.sha256) |
+| x86_64 Linux | [Alpha cross SDK](https://github.com/linmag7/rust_alpha_stuff/releases/download/alpha-sdk-20261219-r6.9/alpha-cross-ev56-x86_64-20261219-r6.9.tar.xz) | [SHA-256](https://github.com/linmag7/rust_alpha_stuff/releases/download/alpha-sdk-20261219-r6.9/alpha-cross-ev56-x86_64-20261219-r6.9.tar.xz.sha256) |
+
+Use [the target guide](docs/alpha-unknown-linux-gnu.md) for hardware and
+kernel requirements. On a memory-constrained Alpha, [cross-compile a Cargo
+application](docs/cross-compiling-to-alpha.md) and copy just the executable
+to the board. The native SDK installs under `/opt/rust-alpha-ev56-r6.9`
+and can coexist with older versions.
+
+## What changed in 6.9
+
+- Added gated Alpha C variadic reads of `i128`, `u128` and `f128` and a
+  local GCC JIT correction for [GCC PR 129506](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=129506).
+- Enabled `-msafe-partial` to avoid disturbing adjacent memory during
+  unaligned stores. Use the supplied launchers and a fresh Cargo target
+  directory.
+- The ES40 run matched all 25,928 outcomes recorded for SDK 6.8. The
+  full rustc UI suite had 21,894 passes, 32 known failures and 1,377
+  ignored cases. See the [failure breakdown](docs/sdk-6.9/ES40-RESULTS.md)
+  and [archive checksums](docs/sdk-6.9/SHA256SUMS).
+
+This personal experiment includes AI-assisted work. The SDK includes
+downstream changes beyond the proposed upstream target. Rust and Gentoo
+do not distribute these kits.
+
+## Historical EV6 prototype and Gentoo overlay
+
+The following November 2026 records describe the earlier EV6 snapshot and
+its Portage setup. For the EV56 SDK, use the installation link above.
 
 - Rust 1.102.0-dev, Cargo 1.101.0, GCC 17 development and upstream binutils
   2.47.50.20261111; target `alphaev6-unknown-linux-gnu` (EV6 or newer).
@@ -20,15 +47,14 @@ For the EV56 baseline and x86_64-to-Alpha application builds, see the [Alpha tar
 - ripgrep 15.2.0, fd 10.5.0 and zoxide 0.10.0 are installed through Portage and
   passed functional checks on the actual machine.
 - Native application source builds through Portage passed under QEMU. The
-  physical ES40 zoxide source rebuild is in progress; that result is not yet
-  claimed as a pass.
+  original report left the physical ES40 zoxide source rebuild pending.
 
 See [installation results](experimental/20261111/portage/ES40-INSTALL.txt),
 [test evidence](experimental/20261111/portage/evidence/es40), and
 [the native toolchain record](experimental/20261111/native-toolchain/status.json).
 Earlier cross-build results are in [the historical overview](HISTORICAL-CROSS-TOOLCHAIN.md).
 
-## Sources
+### Sources
 
 The publication branch is `alpha-experimental-20261111` in each repository:
 
@@ -50,7 +76,7 @@ The libc and other dependency changes are supplied as patches in
 [the native additions](experimental/20261111/native-toolchain/patches).
 Cargo's prepared lockfile is in `experimental/20261111/native-toolchain/locks`.
 
-## Trying the native toolchain
+### Trying the historical native toolchain
 
 Read [the Gentoo installation guide](GENTOO-SETUP.txt) first. It explains the
 required archives, checksums, overlay registration and source-build command.
@@ -76,7 +102,7 @@ For rebuilding the supported Gentoo package, as root:
 FEATURES="${FEATURES} test" emerge --ask --oneshot --usepkg=n app-shells/zoxide::rust-alpha
 ```
 
-## Portage integration boundaries
+### Portage integration boundaries
 
 `dev-lang/rust-alpha-bin` owns `/opt/rust-alpha-experimental`. The adapted
 application ebuilds inherit `alpha-cargo.eclass`, depend on that compiler, and
@@ -87,9 +113,9 @@ This is **not** a `virtual/rust` provider and is not registered with
 `eselect rust` or Gentoo's general slotted `rust.eclass`. Arbitrary unmodified
 Rust ebuilds do not automatically work. Full integration needs compiler-slot
 packaging and selection, component/feature compatibility, and more package tests.
-The current package does not provide rustdoc, clippy or rustfmt.
+The November package does not provide rustdoc, clippy or rustfmt.
 
-## Limits and reproduction
+### Limits and reproduction
 
 Rust panics abort; Rust unwinding and doctests are unsupported. Executables use
 non-PIE defaults while the loader/linker issue is investigated. LTO and
